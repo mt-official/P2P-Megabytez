@@ -1,0 +1,16 @@
+{
+  "name": "p2p-fileshare",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Peer‑to‑peer file sharing over WebRTC with simple WebSocket signaling (ToffeeShare-like)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "nanoid": "^5.0.7",
+    "ws": "^8.18.0"
+  }
+}
+

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P2P Share</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">P2P Share</div>
+      <div class="tagline">Send files directly device-to-device. No storage. No limits (your connection applies).</div>
+    </header>
+
+    <main class="card-grid">
+      <section class="card" id="sendCard">
+        <h2>Send</h2>
+        <p>Select files and share the link or QR code.</p>
+        <input type="file" id="fileInput" multiple />
+        <div class="actions">
+          <button id="createLinkBtn" disabled>Create Link</button>
+        </div>
+        <div class="share" id="shareSection" hidden>
+          <div class="row">
+            <label>Room</label>
+            <code id="roomCode">—</code>
+          </div>
+          <div class="row">
+            <label>Link</label>
+            <input id="shareLink" readonly />
+            <button id="copyBtn">Copy</button>
+          </div>
+          <div class="row">
+            <div id="qrcode"></div>
+          </div>
+          <div class="row muted">Waiting for receiver to join…</div>
+          <div class="progress" id="sendProgress" hidden>
+            <div class="bar" id="sendProgressBar"></div>
+          </div>
+          <div class="status" id="sendStatus"></div>
+        </div>
+      </section>
+
+      <section class="card" id="receiveCard">
+        <h2>Receive</h2>
+        <p>Open a link or enter a room code.</p>
+        <div class="row">
+          <input id="roomInput" placeholder="Enter room code" />
+          <button id="joinBtn">Join</button>
+        </div>
+        <div class="progress" id="recvOverall" hidden>
+          <div class="bar" id="recvOverallBar"></div>
+        </div>
+        <div class="status" id="recvStatus"></div>
+        <ul class="file-list" id="recvList"></ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Built with WebRTC. Nothing stored on the server.</span>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+  <script>
+    // Prefill receive room from URL if present
+    (function() {
+      const params = new URLSearchParams(location.search);
+      const room = params.get('room');
+      if (room) {
+        document.getElementById('roomInput').value = room;
+      }
+    })();
+  </script>
+</body>
+</html>
+
+
